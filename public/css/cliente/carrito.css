@@ -1,0 +1,259 @@
+:root {
+    --celeste: #4A90E2;
+    --celeste-claro: #7BB3F0;
+    --naranja: #FF7A30;
+    --naranja-claro: #FF9A60;
+    --morado: #7C3AED;
+    --morado-claro: #A074F0;
+    --verde: #22C55E;
+    --oscuro: #2D3748;
+    --gris-claro: #F7F9FC;
+    --blanco: #FFFFFF;
+    --borde: #E2E8F0;
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --degradado: linear-gradient(135deg, var(--celeste), var(--morado));
+}
+
+/* RESET Y BASE*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gris-claro);
+    color: var(--oscuro);
+    line-height: 1.6;
+}
+
+/* CABECERA*/
+.cabecera-pagina {
+    background: var(--degradado);
+    box-shadow: var(--sombra);
+}
+
+.btn-nav {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--blanco) ;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: var(--blanco) ;
+    transform: translateY(-2px);
+}
+
+/* TÍTULOS*/
+.titulo-seccion {
+    color: var(--morado);
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+/* OPCIONES Y LISTA DE PRODUCTOS*/
+.btn-opcion {
+    border: 1px solid var(--borde);
+    background: var(--blanco);
+    color: var(--oscuro);
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-opcion.activo {
+    background: var(--morado);
+    color: var(--blanco);
+    border-color: var(--morado);
+}
+
+.btn-opcion:hover {
+    background: var(--gris-claro);
+}
+
+.item-producto {
+    transition: all 0.3s ease;
+}
+
+.checkbox-producto {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-color: #CBD5E0;
+}
+
+.etiqueta-oferta {
+    background: linear-gradient(135deg, #EF4444, #DC2626);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.precio-original {
+    font-size: 0.95rem;
+}
+
+.precio-descuento {
+    font-size: 1.1rem;
+}
+
+.porcentaje-descuento {
+    font-size: 0.8rem;
+    background: #EF4444 ;
+}
+
+.select-cantidad {
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 0.4rem;
+    font-weight: 500;
+}
+
+.btn-eliminar {
+    background: #FEE2E2;
+    color: #DC2626;
+    border: none;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-eliminar:hover {
+    background: #FECACA;
+    color: #B91C1C;
+    transform: translateY(-2px);
+}
+
+/* RESUMEN DEL PEDIDO*/
+.resumen-pedido {
+    border-radius: 16px;
+}
+
+.fila-resumen {
+    font-size: 1rem;
+}
+
+.valor {
+    font-weight: 500;
+}
+
+.valor.negativo {
+    color: #DC2626;
+}
+
+.valor.gratis {
+    color: #16A34A;
+    font-weight: 700;
+}
+
+.btn-pagar {
+    background: linear-gradient(135deg, var(--verde), #16A34A);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-pagar:hover {
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: var(--blanco) ;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(34, 197, 94, 0.3);
+}
+
+.seguridad {
+    font-size: 0.9rem;
+}
+
+/*MODALES*/
+.modal-content {
+    border: none;
+    border-radius: 12px ;
+}
+
+.cabecera-modal {
+    background: var(--degradado);
+    color: var(--blanco);
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/*PIE DE PÁGINA*/
+.pie-pagina {
+    background: var(--oscuro) ;
+}
+
+.pie-pagina a {
+    color: var(--celeste-claro);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.pie-pagina a:hover {
+    color: var(--naranja-claro);
+}
+
+/*RESPONSIVO*/
+@media (max-width: 992px) {
+    .item-producto {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .datos-producto {
+        order: 1;
+        width: 100%;
+        margin-left: 2.5rem;
+    }
+    
+    .resumen-pedido {
+        position: static ;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cabecera-pagina .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .titulo-seccion {
+        font-size: 1.5rem;
+    }
+    
+    .opciones-seleccion {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+}
+
+/*  CLASES DE COLOR*/
+.text-naranja { color: var(--naranja); }
+.text-morado { color: var(--morado); }
+.bg-oscuro { background-color: var(--oscuro); }
+.bg-naranja { background-color: var(--naranja); }

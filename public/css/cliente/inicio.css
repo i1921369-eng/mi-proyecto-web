@@ -1,0 +1,399 @@
+/* ==============================================
+   🌟 VARIABLES
+   ============================================== */
+:root {
+    --celeste: #4A90E2;
+    --celeste-claro: #7BB3F0;
+    --naranja: #FF7A30;
+    --naranja-claro: #FF9A60;
+    --morado: #7C3AED;
+    --morado-claro: #A074F0;
+    --verde: #22C55E;
+    --oscuro: #2D3748;
+    --gris-claro: #F7F9FC;
+    --blanco: #FFFFFF;
+    --borde: #E2E8F0;
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --degradado: linear-gradient(135deg, var(--celeste), var(--morado));
+}
+
+/* ==============================================
+   🔄 RESET Y BASE
+   ============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gris-claro);
+    color: var(--oscuro);
+    line-height: 1.6;
+    padding-top: 76px;
+}
+
+/* ==============================================
+   🟦 NAVBAR
+   ============================================== */
+.navbar {
+    background: var(--degradado);
+    box-shadow: var(--sombra);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--blanco) !important;
+}
+
+.navbar-brand .logo {
+    height: 50px;
+    object-fit: contain;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--blanco) !important;
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+/* Buscador CENTRADO y estilizado */
+.buscador-nav {
+    margin: 0 1rem;
+}
+
+.buscador-nav .form-control {
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    min-width: 280px;
+}
+
+.btn-buscar {
+    background: var(--naranja);
+    color: var(--blanco);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-buscar:hover {
+    background: var(--naranja-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 122, 48, 0.3);
+}
+
+/* ==============================================
+   🎡 CARRUSEL
+   ============================================== */
+.carousel-item img {
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    padding: 1.5rem;
+}
+
+.carousel-indicators button {
+    background-color: var(--blanco) !important;
+}
+
+/* ==============================================
+   🎯 SECCIÓN BIENVENIDA
+   ============================================== */
+.bienvenida {
+    padding: 3rem 0;
+}
+
+.bienvenida h1 {
+    color: var(--morado);
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+}
+
+.bienvenida .lead {
+    font-size: 1.05rem;
+    color: var(--oscuro);
+    text-align: justify;
+}
+
+.text-naranja { color: var(--naranja) !important; }
+.text-morado { color: var(--morado) !important; }
+.bg-gris-claro { background-color: var(--gris-claro) !important; }
+
+/* ==============================================
+   📦 TARJETAS DE PRODUCTOS
+   ============================================== */
+.productos-destacados {
+    padding: 3rem 0;
+}
+
+.productos-destacados h2 {
+    color: var(--celeste);
+    font-weight: 700;
+    font-size: 1.8rem;
+    border-left: 5px solid var(--naranja);
+    padding-left: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.tarjeta-producto {
+    background: var(--blanco);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    text-align: center;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-producto img:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta-producto .card-title {
+    color: var(--oscuro);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    padding: 0 1rem;
+}
+
+.tarjeta-producto .card-text {
+    font-size: 0.9rem;
+    color: var(--oscuro);
+    opacity: 0.85;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+}
+
+.precio {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--naranja);
+    margin-bottom: 1rem;
+}
+
+/* ==============================================
+   🟢 BOTONES
+   ============================================== */
+.btn-ver {
+    background: var(--degradado);
+    color: var(--blanco) !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-ver:hover {
+    background: linear-gradient(135deg, var(--celeste-claro), var(--morado-claro));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    color: var(--blanco) !important;
+}
+
+.btn-agregar-carrito {
+    background: linear-gradient(135deg, var(--verde), #16A34A);
+    color: var(--blanco) !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-agregar-carrito:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    color: var(--blanco) !important;
+}
+
+.btn-detalle {
+    background: var(--gris);
+    color: var(--blanco) !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-detalle:hover {
+    background: var(--oscuro);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
+    color: var(--blanco) !important;
+}
+
+/* ==============================================
+   🪟 MODALES
+   ============================================== */
+.modal-content {
+    border: none;
+    border-radius: 12px !important;
+    box-shadow: var(--sombra);
+}
+
+.cabecera-modal {
+    background: var(--degradado);
+    color: var(--blanco);
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-body {
+    padding: 2rem !important;
+}
+
+.modal .form-label {
+    font-weight: 600;
+    color: var(--oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.modal .form-control {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.modal .form-control:focus {
+    outline: none;
+    border-color: var(--celeste);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+.modal p {
+    text-align: center;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+}
+
+.modal a {
+    color: var(--morado);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.modal a:hover {
+    color: var(--morado-claro);
+    text-decoration: underline;
+}
+
+/* ==============================================
+   🦶 PIE DE PÁGINA
+   ============================================== */
+.pie-pagina {
+    background: var(--oscuro);
+    color: var(--blanco);
+    padding: 2rem;
+    text-align: center;
+}
+
+.pie-pagina p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.pie-pagina a {
+    color: var(--celeste-claro);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.pie-pagina a:hover {
+    color: var(--naranja-claro);
+}
+
+/* ==============================================
+   📱 RESPONSIVO
+   ============================================== */
+@media (max-width: 992px) {
+    .bienvenida h1 {
+        font-size: 2rem;
+    }
+    .carousel-item img {
+        height: 300px;
+    }
+    .tarjeta-producto img {
+        height: 180px;
+    }
+    .buscador-nav .form-control {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    .navbar-nav {
+        padding-top: 1rem;
+    }
+    .buscador-nav {
+        width: 100%;
+        margin: 1rem 0;
+    }
+    .bienvenida {
+        text-align: center;
+    }
+    .bienvenida h1 {
+        font-size: 1.8rem;
+    }
+    .carousel-item img {
+        height: 250px;
+    }
+    .productos-destacados h2 {
+        font-size: 1.5rem;
+    }
+    .modal-body {
+        padding: 1.5rem !important;
+    }
+}

@@ -1,0 +1,434 @@
+
+:root {
+    --celeste: #4A90E2;
+    --celeste-claro: #7BB3F0;
+    --naranja: #FF7A30;
+    --naranja-claro: #FF9A60;
+    --morado: #7C3AED;
+    --morado-claro: #A074F0;
+    --verde: #22C55E;
+    --oscuro: #2D3748;
+    --gris-claro: #F7F9FC;
+    --blanco: #FFFFFF;
+    --borde: #E2E8F0;
+    --sombra: 0 4px 20px rgba(0,0,0,0.08);
+    --degradado: linear-gradient(135deg, var(--celeste), var(--morado));
+}
+
+/*RESET Y BASE*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gris-claro);
+    color: var(--oscuro);
+    line-height: 1.6;
+    padding-top: 80px; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*CABECERA — CON TUS MISMOS NOMBRES DE CLASES*/
+
+.cabecera-pagina {
+    background: var(--degradado);
+    padding: 0.5rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: var(--sombra);
+}
+
+.cabecera-pagina .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo img {
+    height: 45px;
+    margin-right: 0.8rem;
+    object-fit: contain;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.enlace-menu {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.enlace-menu:hover,
+.enlace-menu.activo {
+    color: var(--blanco);
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) ;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem ;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* CONTENIDO PRINCIPAL*/
+
+.contenedor-principal {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.titulo-principal {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--morado);
+    margin-bottom: 2rem;
+    line-height: 1;
+}
+
+/* ESTRUCTURA DE COLUMNAS */
+.fila-contenido {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .fila-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TARJETAS — CON TUS MISMOS ESTILOS */
+.tarjeta {
+    background: var(--blanco);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--borde);
+    transition: all 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.tarjeta .titulo-seccion {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--celeste);
+    border-left: 5px solid var(--naranja);
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* DIRECCIÓN */
+.direccion-envio {
+    border-left: 5px solid var(--naranja);
+    background: var(--gris-claro);
+    padding: 1.2rem;
+    border-radius: 8px;
+}
+
+.direccion-envio p {
+    margin-bottom: 0.4rem;
+    color: var(--oscuro);
+    font-size: 0.95rem;
+}
+
+/*  RESUMEN DE PEDIDO */
+.tarjeta-resumen {
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+}
+
+.lista-productos {
+    margin-bottom: 1rem;
+}
+
+.item-producto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--borde);
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.item-producto:last-child {
+    border-bottom: none;
+}
+
+.item-producto .info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.item-producto h5 {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+    color: var(--oscuro);
+    font-weight: 600;
+}
+
+.item-producto .cantidad {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.item-producto .precio {
+    font-weight: 700;
+    color: var(--naranja);
+    font-size: 1.1rem;
+}
+
+/* FILAS DE RESUMEN */
+.fila-resumen {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    color: var(--oscuro);
+    font-size: 1.05rem;
+}
+
+.fila-resumen.total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--naranja);
+    border-top: 1px solid var(--borde);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+}
+
+/* MÉTODOS DE PAGO */
+.metodos-pago {
+    margin-bottom: 1rem;
+}
+
+.opcion-pago {
+    margin-bottom: 1rem;
+}
+
+.opcion-pago input[type="radio"] {
+    display: none;
+}
+
+.opcion-pago label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--blanco);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.opcion-pago label:hover {
+    border-color: var(--celeste);
+    background: rgba(74, 144, 226, 0.04);
+    transform: translateY(-2px);
+}
+
+.opcion-pago input[type="radio"]:checked + label {
+    border-color: var(--naranja);
+    background: rgba(255, 122, 48, 0.08);
+    box-shadow: 0 0 0 3px rgba(255, 122, 48, 0.15);
+}
+
+.icono-pago {
+    height: 24px;
+}
+
+.detalle-pago {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    border: 2px solid var(--naranja);
+    border-radius: 10px;
+    background: rgba(255, 122, 48, 0.05);
+    display: none;
+}
+
+.opcion-pago input[type="radio"]:checked ~ .detalle-pago {
+    display: block;
+}
+
+/* FORMULARIOS */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--oscuro);
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--celeste);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+.texto-ayuda {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 0.4rem;
+}
+
+/* BOTONES — IGUAL A TU CSS DE INICIO */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-naranja {
+    background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+    color: var(--blanco);
+    box-shadow: 0 4px 12px rgba(255, 122, 48, 0.3);
+    width: 100%;
+}
+
+.btn-naranja:hover {
+    background: linear-gradient(135deg, var(--naranja-claro), var(--naranja));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 122, 48, 0.4);
+    color: var(--blanco);
+}
+
+/* PIE DE PÁGINA */
+.pie-pagina {
+    background: var(--oscuro);
+    color: var(--blanco);
+    padding: 2rem;
+    text-align: center;
+}
+
+.pie-pagina p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.pie-pagina a {
+    color: var(--celeste-claro);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.pie-pagina a:hover {
+    color: var(--naranja-claro);
+}x
+
+
+.enlace-footer {
+    color: var(--celeste-claro);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.enlace-footer:hover {
+    color: var(--naranja-claro);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    .cabecera-pagina .container {
+        justify-content: center;
+        gap: 1rem;
+    }
+    .navegacion {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+    .btn-volver-carrito {
+        margin-left: 0;
+        order: 2;
+    }
+    .contenedor-principal {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+    .titulo-pagina {
+        font-size: 1.8rem;
+    }
+    .fila-resumen.total {
+        font-size: 1.25rem;
+    }
+    .pie-pagina .container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
